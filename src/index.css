@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* baloo-bhai-2-regular - latin */
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Baloo Bhai 2';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/fonts/baloo-bhai-2-v30-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+body {
+  background: linear-gradient(to bottom, #A8E6CF, #69D2E7); /* Verde-limão para Azul-turquesa */
+  background-size: 100% 200%;
+  animation: gradientAnimation 15s ease infinite alternate;
+  overflow: hidden; /* Para evitar barras de rolagem devido às animações */
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: bubbleUp 10s infinite ease-in;
+  opacity: 0;
+}
+
+.bubble:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; width: 30px; height: 30px; }
+.bubble:nth-child(2) { left: 20%; animation-duration: 12s; animation-delay: 2s; width: 50px; height: 50px; }
+.bubble:nth-child(3) { left: 30%; animation-duration: 7s; animation-delay: 1s; width: 25px; height: 25px; }
+.bubble:nth-child(4) { left: 40%; animation-duration: 10s; animation-delay: 3s; width: 45px; height: 45px; }
+.bubble:nth-child(5) { left: 50%; animation-duration: 9s; animation-delay: 0.5s; width: 35px; height: 35px; }
+.bubble:nth-child(6) { left: 60%; animation-duration: 11s; animation-delay: 2.5s; width: 40px; height: 40px; }
+.bubble:nth-child(7) { left: 70%; animation-duration: 8s; animation-delay: 1.5s; width: 30px; height: 30px; }
+.bubble:nth-child(8) { left: 80%; animation-duration: 13s; animation-delay: 4s; width: 55px; height: 55px; }
+.bubble:nth-child(9) { left: 90%; animation-duration: 6s; animation-delay: 0s; width: 20px; height: 20px; }
+
+@keyframes bubbleUp {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+.leaf {
+  position: absolute;
+  top: -50px;
+  width: 60px;
+  height: 60px;
+  background-color: rgba(86, 184, 112, 0.5); /* Verde-folha */
+  border-radius: 50%;
+  animation: leafFall 20s infinite linear;
+  opacity: 0;
+  z-index: -1;
+}
+
+.leaf:nth-child(1) { left: 5%; animation-duration: 18s; animation-delay: 0s; transform: rotate(0deg); }
+.leaf:nth-child(2) { left: 15%; animation-duration: 22s; animation-delay: 2s; transform: rotate(45deg); }
+.leaf:nth-child(3) { left: 25%; animation-duration: 15s; animation-delay: 1s; transform: rotate(90deg); }
+.leaf:nth-child(4) { left: 35%; animation-duration: 20s; animation-delay: 3s; transform: rotate(135deg); }
+.leaf:nth-child(5) { left: 45%; animation-duration: 19s; animation-delay: 0.5s; transform: rotate(180deg); }
+.leaf:nth-child(6) { left: 55%; animation-duration: 23s; animation-delay: 2.5s; transform: rotate(225deg); }
+.leaf:nth-child(7) { left: 65%; animation-duration: 16s; animation-delay: 1.5s; transform: rotate(270deg); }
+.leaf:nth-child(8) { left: 75%; animation-duration: 21s; animation-delay: 4s; transform: rotate(315deg); }
+.leaf:nth-child(9) { left: 85%; animation-duration: 14s; animation-delay: 0s; transform: rotate(360deg); }
+
+@keyframes leafFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(120vh) rotate(720deg); opacity: 0; }
+}
+
+/* Splash Effect */
+.splash-effect {
+  width: 20px;
+  height: 20px;
+  animation: splash-animation 0.3s ease-out forwards;
+  pointer-events: none; /* Ensure clicks pass through */
+}
+
+@keyframes splash-animation {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Custom Cursor */
+body {
+  cursor: url('/frog-cursor.png'), auto;
+}
